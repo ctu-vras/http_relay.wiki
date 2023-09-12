@@ -7,7 +7,7 @@ Clean command:
 
     make -f debian/rules clean
 
-New upstream release (not tested yet):
+New upstream release:
 
     git fetch origin
     git checkout debian
