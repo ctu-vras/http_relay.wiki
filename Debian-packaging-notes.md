@@ -12,10 +12,7 @@ New upstream release (not tested yet):
     git fetch origin
     git checkout debian
     git merge 2.0.3
-    gbp dch --snapshot --auto debian/
-    gbp buildpackage --git-ignore-new
-    # check the changelog
-    gbp dch --release --auto
+    gbp dch --release --auto -D unstable -N 2.0.3-1  # fix email address
     git commit -m "Release 2.0.3" debian/changelog
     # clean command
     gbp buildpackage
