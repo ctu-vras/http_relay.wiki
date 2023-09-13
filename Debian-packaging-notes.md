@@ -24,4 +24,19 @@ New upstream release:
     # revert commits from debian that are only for newer systems
     # edit and commit changelog if needed
     git push origin debian-old
-    
+
+New debian patch release:
+
+    git checkout debian
+    # do the changes, commit them
+    version="2.1.3-2"
+    gbp dch --release --auto -D unstable -N "${version}"  # fix email address
+    git commit -m "debian: ${version}" debian/changelog
+    git push origin debian
+
+    git checkout debian-old
+    git merge debian  # Keep setup.py, do not delete it
+    # revert commits from debian that are only for newer systems
+    # edit changelog if needed
+    git commit -m "debian: ${version} for older debians" debian/changelog
+    git push origin debian-old
